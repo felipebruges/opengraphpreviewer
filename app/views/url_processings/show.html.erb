@@ -5,9 +5,9 @@
 
 <p>INPUT URL: <%= @url_processing.input_url %></p>
 
-<p>STATUS: <%= @url_processing.status %></p>
+<p>STATUS: <b><%= @url_processing.status %></b></p>
 
 <p>OG IMAGE URL: <%= @url_processing.og_image_url %></p>
 
 <p>PREVIEW:</p>
-<%= image_tag @url_processing.og_image_url %>
+<%= image_tag @url_processing.og_image_url if @url_processing.og_image_url %>

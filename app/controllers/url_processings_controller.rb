@@ -11,6 +11,8 @@ class UrlProcessingsController < ApplicationController
     @url_processing = UrlProcessing.new(url_processing_params)
 
     if @url_processing.save
+      ::UrlProcessor.new(@url_processing.id).process
+
       redirect_to @url_processing # NEEDS SHOW
     else
       render :new, status: :unprocessable_entity
