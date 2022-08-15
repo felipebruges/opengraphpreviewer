@@ -1,24 +1,28 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This is a quick test app to preview an Open Graph image meta tag given a URL.
 
-Things you may want to cover:
+## Ruby version
 
-* Ruby version
+3.0.2
 
-* System dependencies
+## Dependencies
 
-* Configuration
+- Rails 7.3.0
+- Nokogiri
 
-* Database creation
+## Configuration
 
-* Database initialization
+...
 
-* How to run the test suite
+## Database
 
-* Services (job queues, cache servers, search engines, etc.)
+Postgres
 
-* Deployment instructions
+## Tests
 
-* ...
+## Jobs (Sidekiq)
+
+## Deployment
+
+???
