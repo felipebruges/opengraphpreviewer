@@ -1,10 +1,13 @@
 <%= form_with model: url_processing do |form| %>
-  <div>
-    <%= form.label :input_url %><br>
-    <%= form.text_field :input_url %>
+  <div class="mb-3">
+    <%= form.url_field :input_url, class: "form-control", placeholder: "URL..." %>
+
+    <% if @url_processing.errors.any? %>
+      <p><i><b>errors:</b> <%= @url_processing.errors.full_messages.join(", ") %></i></p>
+    <% end %>
   </div>
 
-  <div>
+  <div class="mb-3">
     <%= form.submit :Preview, class: 'btn btn-primary' %>
   </div>
 <% end %>
