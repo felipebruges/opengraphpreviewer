@@ -1,0 +1,13 @@
+<% alert_style = @url_processing.failure? ? 'danger' : 'info' %>
+
+<div id="processing-preview" data-status="<%= @url_processing.status %>" data-processing-id="<%= @url_processing.id %>">
+  <p><b>Fetched preview from <code>og:image</code> meta property:</b></p>
+
+  <% if @url_processing.og_image_url %>
+    <%= image_tag @url_processing.og_image_url, class: "img-fluid" %>
+  <% else %>
+  <div class="mt-3 alert alert-<%= alert_style %>" role="alert">
+      <%= @url_processing.status_message %>
+    </div>
+  <% end %>
+</div>

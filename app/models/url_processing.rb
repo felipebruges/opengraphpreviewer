@@ -13,4 +13,14 @@ class UrlProcessing < ApplicationRecord
   enum :status, pending: 0, in_progress: 1, success: 2, failure: 3
 
   validates :input_url, presence: true
+
+  STATUS_MESSAGES = {
+    pending: 'Trying to retrieve image data...',
+    in_progress: 'Started background process...',
+    failure: 'Failed to retrieve image data.',
+  }
+
+  def status_message
+    STATUS_MESSAGES[status.to_sym]
+  end
 end

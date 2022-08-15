@@ -1,10 +1,9 @@
 class UrlProcessingsController < ApplicationController
+  rescue_from ActiveRecord::RecordNotFound, with: :record_not_found
+  before_action :load_processing, only: [:show, :preview]
+
   def new
     @url_processing = UrlProcessing.new
-  end
-
-  def show # WILL BE REMOVED
-    @url_processing = UrlProcessing.find(params[:id])
   end
 
   def create
@@ -13,15 +12,27 @@ class UrlProcessingsController < ApplicationController
     if @url_processing.save
       UrlProcessingJob.perform_later(@url_processing.id)
 
-      redirect_to @url_processing # NEEDS SHOW
+      redirect_to @url_processing
     else
       render :new, status: :unprocessable_entity
     end
   end
 
+  def preview
+    render partial: 'preview'
+  end
+
   private
+
+  def load_processing
+    @url_processing = UrlProcessing.find(params[:id])
+  end
 
   def url_processing_params
     params.require(:url_processing).permit(:input_url)
+  end
+
+  def record_not_found
+    redirect_to action: :new
   end
 end

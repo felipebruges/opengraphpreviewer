@@ -2,12 +2,10 @@ class UrlProcessingJob < ApplicationJob
   queue_as :default
 
   def perform(url_processing_id)
-    # UrlProcessings#UPDATE >>> in_progress
-
     if UrlProcessor.new(url_processing_id).process
-      # UrlProcessings#UPDATE >>> success
+      puts "UrlProcessor service successful. ID: #{url_processing_id}."
     else
-      # UrlProcessings#UPDATE >>> failure
+      puts "UrlProcessor service failed to process URL. ID: #{url_processing_id}."
     end
   end
 end

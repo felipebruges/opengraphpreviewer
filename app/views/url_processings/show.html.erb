@@ -1,13 +1,9 @@
-<!-- SHOW WILL BE REMOVED -->
-<h1><%= link_to 'Open Graph Previewer', root_path %></h1>
+<div class="row">
+  <div class="col-6 offset-3">
+    <%= render 'form', url_processing: @url_processing %>
+  </div>
+</div>
 
-<p><%= @url_processing %></p>
-
-<p>INPUT URL: <%= @url_processing.input_url %></p>
-
-<p>STATUS: <b><%= @url_processing.status %></b></p>
-
-<p>OG IMAGE URL: <%= @url_processing.og_image_url %></p>
-
-<p>PREVIEW:</p>
-<%= image_tag @url_processing.og_image_url if @url_processing.og_image_url %>
+<div id="processing-preview-container" class="my-4">
+<%= render 'preview' %>
+</div>

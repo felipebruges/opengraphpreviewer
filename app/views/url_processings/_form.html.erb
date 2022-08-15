@@ -1,6 +1,6 @@
 <%= form_with model: url_processing do |form| %>
   <div class="mb-3">
-    <%= form.url_field :input_url, class: "form-control", placeholder: "URL..." %>
+    <%= form.url_field :input_url, class: "form-control", placeholder: "URL...", disabled: !@url_processing.new_record? %>
 
     <% if @url_processing.errors.any? %>
       <p><i><b>errors:</b> <%= @url_processing.errors.full_messages.join(", ") %></i></p>
@@ -8,6 +8,6 @@
   </div>
 
   <div class="mb-3">
-    <%= form.submit :Preview, class: 'btn btn-primary' %>
+    <%= form.submit :Preview, class: 'btn btn-primary', disabled: !@url_processing.new_record? %>
   </div>
 <% end %>
