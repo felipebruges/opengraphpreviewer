@@ -15,6 +15,22 @@ class UrlProcessor
 
     fetch_og_image_url
 
+    save_image_and_finish
+  end
+
+  private
+
+  def fetch_html_document
+    @document = Nokogiri::HTML(URI.parse(@processing.input_url).open)
+  rescue SocketError, Errno::ENOENT
+    @processing.failure!
+  end
+
+  def fetch_og_image_url
+    @og_image_url = @document.xpath("//meta[@property='og:image']/@content").to_s
+  end
+
+  def save_image_and_finish
     UrlProcessing.transaction do
       if @og_image_url.present?
         @processing.update(og_image_url: @og_image_url, status: 'success')
@@ -22,17 +38,5 @@ class UrlProcessor
         @processing.failure!
       end
     end
-  end
-
-  private
-
-  def fetch_html_document
-    @document = Nokogiri::HTML(URI.open(@processing.input_url))
-  rescue SocketError, Errno::ENOENT => e
-    @processing.failure!
-  end
-
-  def fetch_og_image_url
-    @og_image_url = @document.xpath("//meta[@property='og:image']/@content").to_s
   end
 end

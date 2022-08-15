@@ -1,0 +1,20 @@
+require: rubocop-rails
+
+AllCops:
+  NewCops: enable
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/Documentation:
+  Enabled: false
+
+Style/StringLiterals:
+  Exclude:
+    - config/**/*
+    - config.ru
+    - Rakefile
+
+Layout/LineLength:
+  Exclude:
+    - Gemfile

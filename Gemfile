@@ -6,6 +6,7 @@ ruby '3.0.2'
 gem 'bootstrap', '~> 5.2.0' # Frontend toolkit
 gem 'nokogiri', '~> 1.13.8' # HTML/XML parser
 gem 'rubocop', '~> 1.35', require: false # Linter & formatter
+gem 'rubocop-rails', '~> 2.15.2', require: false # Rails specific Rubocop
 gem 'sidekiq', '~> 6.5.4' # Background job processing
 
 gem 'bootsnap', require: false # Reduces boot times through caching; required in config/boot.rb

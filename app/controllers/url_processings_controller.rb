@@ -1,6 +1,6 @@
 class UrlProcessingsController < ApplicationController
   rescue_from ActiveRecord::RecordNotFound, with: :record_not_found
-  before_action :load_processing, only: [:show, :preview]
+  before_action :load_processing, only: %i[show preview]
 
   def new
     @url_processing = UrlProcessing.new
@@ -17,6 +17,8 @@ class UrlProcessingsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
+
+  def show; end
 
   def preview
     render partial: 'preview'

@@ -17,8 +17,8 @@ class UrlProcessing < ApplicationRecord
   STATUS_MESSAGES = {
     pending: 'Trying to retrieve image data...',
     in_progress: 'Started background process...',
-    failure: 'Failed to retrieve image data.',
-  }
+    failure: 'Failed to retrieve image data.'
+  }.freeze
 
   def status_message
     STATUS_MESSAGES[status.to_sym]

@@ -1,10 +1,6 @@
 <%= form_with model: url_processing do |form| %>
   <div class="mb-3">
-    <%= form.url_field :input_url, class: "form-control", placeholder: "URL...", disabled: !@url_processing.new_record? %>
-
-    <% if @url_processing.errors.any? %>
-      <p><i><b>errors:</b> <%= @url_processing.errors.full_messages.join(", ") %></i></p>
-    <% end %>
+    <%= form.url_field :input_url, class: "form-control", placeholder: "URL...", required: true, disabled: !@url_processing.new_record? %>
   </div>
 
   <div class="mb-3">
