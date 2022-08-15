@@ -16,7 +16,7 @@ ActiveRecord::Schema[7.0].define(version: 2022_08_14_233733) do
 
   create_table "url_processings", force: :cascade do |t|
     t.string "input_url"
-    t.integer "status"
+    t.integer "status", default: 0
     t.string "og_image_url"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

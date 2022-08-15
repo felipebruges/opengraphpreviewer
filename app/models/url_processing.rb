@@ -11,4 +11,6 @@
 #
 class UrlProcessing < ApplicationRecord
   enum :status, pending: 0, in_progress: 1, success: 2, failure: 3
+
+  validates :input_url, presence: true
 end

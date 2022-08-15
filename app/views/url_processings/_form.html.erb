@@ -1,6 +1,10 @@
-<form>
-    <%= label_tag :input_url %>
-    <%= text_field_tag :input_url %>
+<%= form_with model: url_processing do |form| %>
+  <div>
+    <%= form.label :input_url %><br>
+    <%= form.text_field :input_url %>
   </div>
-  <button type="submit" class="btn btn-primary">Preview</button>
-</form>
+
+  <div>
+    <%= form.submit :Preview, class: 'btn btn-primary' %>
+  </div>
+<% end %>
