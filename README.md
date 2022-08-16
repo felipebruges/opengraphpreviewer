@@ -58,6 +58,8 @@ The javascript polling that happens is done with the use of `setInterval`. When 
 
 Also, ideally if this app were to go to production I would preferably use the new tools given by Rails 7 to do things like this. I tried to set up the Hotwire + Turbo + Stimulus combo and felt that I got close but decided against it since I didn't want to spend more time reading new documentation to get it to work. Given the time limits of this test I decided to better spend time just making it work with ES6 JS + `fetch` + `setInterval` + partial rendering.
 
+[Rspec](https://rspec.info/) was used to add basic tests for the model, controller, service and job with the help of [factory_bot](https://github.com/thoughtbot/factory_bot) and [Shoulda Matchers](https://github.com/thoughtbot/shoulda-matchers).
+
 ## Considerations, Known Issues
 
 For some reason some URLs that **do** have the `og:image` meta tag can't be read from Nokogiri, not sure if this is because there's a limit to the number of nodes returned or there's something else going on but the most websites that were tested did work. This is one of the first things to look into when going to production.
@@ -65,8 +67,6 @@ For some reason some URLs that **do** have the `og:image` meta tag can't be read
 Logging done by `UrlProcessingJob` is extremely crude and would be replaced in production for a more robust solution for error tracking like [DataDog](https://www.datadoghq.com/) or [BugSnag](https://www.bugsnag.com/). I'd also add more detailed error messages in `UrlProcessor`, which may be saved to the processing instance.
 
 I know the image is not displayed on exactly the same page where the URL was entered, because on submit you go from the home page which is the _new_ action `/url_processings/new` to the _show_ action `/url_processings/ID`, this was done because it's easier to think of it this way while developing. With more time I could easily adapt the same logic used in the show page to the new/home page so everything happens there.
-
-I initially planned on using [Rspec](https://rspec.info/) to have tests for the model, controller, service and job but I saved this for last and unfortunately didn't have enough time to do so. I think tests are **essential** even in local development apps to discover edge cases, early issues and have a reliable, solid logic that can be easier to update down the road but I also do them after finishing the main development of a task, and in this case I decided to invest the short remaining time I had on writing this README :)
 
 Also for production I would add these gems:
 - [Brakeman](https://github.com/presidentbeef/brakeman)
