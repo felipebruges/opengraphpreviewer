@@ -58,7 +58,7 @@ The javascript polling that happens is done with the use of `setInterval`. When 
 
 Also, ideally if this app were to go to production I would preferably use the new tools given by Rails 7 to do things like this. I tried to set up the Hotwire + Turbo + Stimulus combo and felt that I got close but decided against it since I didn't want to spend more time reading new documentation to get it to work. Given the time limits of this test I decided to better spend time just making it work with ES6 JS + `fetch` + `setInterval` + partial rendering.
 
-[Rspec](https://rspec.info/) was used to add basic tests for the model, controller, service and job with the help of [factory_bot](https://github.com/thoughtbot/factory_bot) and [Shoulda Matchers](https://github.com/thoughtbot/shoulda-matchers).
+[Rspec](https://rspec.info/) was used to add basic tests for the model, controller, service and job with the help of [factory_bot](https://github.com/thoughtbot/factory_bot) and [Shoulda Matchers](https://github.com/thoughtbot/shoulda-matchers) and [Rails::Controller::Testing](https://github.com/rails/rails-controller-testing).
 
 ## Considerations, Known Issues
 
