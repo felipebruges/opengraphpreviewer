@@ -35,4 +35,7 @@ end
 group :test do
   gem 'rails-controller-testing', '~> 1.0.5' # Help with ontroller tests
   gem 'shoulda-matchers', '~> 5.1.0' # Test common functionality
+
+  gem 'vcr', '~> 6.1.0' # Record HTTP interactions
+  gem 'webmock', '~> 3.17.1' # Stub HTTP requests
 end

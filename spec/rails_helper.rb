@@ -70,4 +70,11 @@ RSpec.configure do |config|
       with.library :rails
     end
   end
+
+  VCR.configure do |vcr_config|
+    vcr_config.cassette_library_dir = "#{::Rails.root}/spec/cassettes"
+    vcr_config.hook_into :webmock
+    vcr_config.ignore_localhost = true
+    vcr_config.configure_rspec_metadata!
+  end
 end

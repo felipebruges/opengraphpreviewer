@@ -54,11 +54,16 @@ If for some reason the image cannot be fetched in this process an error message 
 
 ![image](https://user-images.githubusercontent.com/33966423/184780690-b56d986e-de86-44c2-9b31-88aad0dba0d6.png)
 
-The javascript polling that happens is done with the use of `setInterval`. When the show page is loaded there's a fetch every second for the preview partial until the interval is cleared on a timeout after 5 seconds. This is a large timeout given the actual processing done but it was chosen to easily see requests happening in the browser's console, a much shorter timeout would be used in production.
+The javascript polling that happens is done with the use of `setInterval`. When the show page is loaded there's a fetch every second for the preview partial until the interval is cleared on a timeout after 5 seconds. This is a large timeout given the actual processing done but it was chosen to easily see requests happening in the browser's console.
 
-Also, ideally if this app were to go to production I would preferably use the new tools given by Rails 7 to do things like this. I tried to set up the Hotwire + Turbo + Stimulus combo and felt that I got close but decided against it since I didn't want to spend more time reading new documentation to get it to work. Given the time limits of this test I decided to better spend time just making it work with ES6 JS + `fetch` + `setInterval` + partial rendering.
+Ideally though, if this app were to go to production I would preferably use the new tools given by Rails 7 to do things like this. I tried to set up the Hotwire + Turbo + Stimulus combo and felt that I got close but decided against it since I didn't want to spend more time reading new documentation to get it to work. Given the time limits of this test I decided to better spend time just making it work with ES6 JS + `fetch` + `setInterval` + partial rendering.
 
-[Rspec](https://rspec.info/) was used to add basic tests for the model, controller, service and job with the help of [factory_bot](https://github.com/thoughtbot/factory_bot) and [Shoulda Matchers](https://github.com/thoughtbot/shoulda-matchers) and [Rails::Controller::Testing](https://github.com/rails/rails-controller-testing).
+[Rspec](https://rspec.info/) was used to add basic tests for the model, controller, service and job with the usual support I use with:
+- [factory_bot](https://github.com/thoughtbot/factory_bot)
+- [Shoulda Matchers](https://github.com/thoughtbot/shoulda-matchers)
+- [Rails::Controller::Testing](https://github.com/rails/rails-controller-testing)
+
+Also, the gem [vcr](https://github.com/vcr/vcr) was added to avoid doing real HTTP requests every time tests are run, backed by [webmocks](https://github.com/bblimke/webmock).
 
 ## Considerations, Known Issues
 
@@ -68,7 +73,7 @@ Logging done by `UrlProcessingJob` is extremely crude and would be replaced in p
 
 I know the image is not displayed on exactly the same page where the URL was entered, because on submit you go from the home page which is the _new_ action `/url_processings/new` to the _show_ action `/url_processings/ID`, this was done because it's easier to think of it this way while developing. With more time I could easily adapt the same logic used in the show page to the new/home page so everything happens there.
 
-Also for production I would add these gems:
+Also for production, I would add these gems:
 - [Brakeman](https://github.com/presidentbeef/brakeman)
   - To track possible vulnerabilities
 - [Bullet](https://github.com/flyerhzm/bullet)

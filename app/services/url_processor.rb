@@ -13,12 +13,9 @@ class UrlProcessor
     fetch_html_document
     find_og_image_url
     save_image_and_finish!
-  rescue SocketError
+  rescue StandardError => e
     @processing.failure!
-    socket_error
-  rescue Errno::ECONNREFUSED
-    @processing.failure!
-    connection_error
+    parse_error(e)
   end
 
   private
@@ -47,12 +44,8 @@ class UrlProcessor
     "Could not process URL (ID: #{@processing.id}). UrlProcessing status is different from pending."
   end
 
-  def socket_error
-    "Could not process URL (ID: #{@processing.id}). Failed to open TCP connection (SocketError)."
-  end
-
-  def connection_error
-    "Could not process URL (ID: #{@processing.id}). Failed to open TCP connection (ECONNREFUSED)."
+  def parse_error(error_message)
+    "Could not process URL (ID: #{@processing.id}). #{error_message}."
   end
 
   def image_error
