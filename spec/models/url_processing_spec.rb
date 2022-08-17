@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe UrlProcessing, type: :model do
-  it { should define_enum_for(:status).with_values([:pending, :in_progress, :success, :failure]) }
+  it { should define_enum_for(:status).with_values(%i[pending in_progress success failure]) }
 
   describe 'validations' do
     it { is_expected.to validate_presence_of(:input_url) }

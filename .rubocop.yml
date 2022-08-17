@@ -18,3 +18,14 @@ Style/StringLiterals:
 Layout/LineLength:
   Exclude:
     - Gemfile
+
+Style/BlockComments:
+  Exclude:
+    - spec/spec_helper.rb
+
+Metrics/BlockLength:
+  Exclude:
+    - spec/**/*
+
+Metrics/MethodLength:
+  Max: 15

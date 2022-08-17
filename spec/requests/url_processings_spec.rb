@@ -11,7 +11,7 @@ RSpec.describe 'UrlProcessings', type: :request do
   end
 
   describe 'POST create' do
-    let(:params) {{ url_processing: { input_url: 'http://www.createprocessing.com/' } }}
+    let(:params) { { url_processing: { input_url: 'http://www.createprocessing.com/' } } }
 
     subject { post url_processings_path, params: params }
 
@@ -36,7 +36,7 @@ RSpec.describe 'UrlProcessings', type: :request do
     end
 
     context 'when the record is not valid' do
-      let(:params) {{ url_processing: { input_url: '' } }}
+      let(:params) { { url_processing: { input_url: '' } } }
 
       it 'returns unprocessable entity error' do
         subject
@@ -57,7 +57,7 @@ RSpec.describe 'UrlProcessings', type: :request do
       expect(response).to render_template(:show)
       expect(response.body).to include('<img class="img-fluid" src="http://www.example.com/image.png" />')
       expect(response.body).to include('data-status="success"')
-      expect(response.body).to include('data-processing-id="' + processing.id.to_s + '"')
+      expect(response.body).to include(format('data-processing-id="%i"', processing.id))
     end
 
     context 'with invalid ID' do
@@ -79,7 +79,7 @@ RSpec.describe 'UrlProcessings', type: :request do
 
       expect(response).to render_template(partial: '_preview')
       expect(response.body).to include('data-status="pending"')
-      expect(response.body).to include('data-processing-id="' + processing.id.to_s + '"')
+      expect(response.body).to include(format('data-processing-id="%i"', processing.id))
     end
   end
 end
